@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import GaleriaObras from './pages/Galeria';
-import DetalleObra from './pages/DetalleObra';
+import DetalleObra from './pages/Detalle';
 import CrearObra from './pages/CrearObra';
 import './App.css';
 
