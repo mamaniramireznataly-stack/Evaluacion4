@@ -43,7 +43,7 @@ export default function Detalle() {
       <div className="flex-row" style={{ justifyContent: 'space-between', marginBottom: '1rem' }}>
         <button className="btn btn-primary" onClick={() => navigate('/')}>Volver a Galeria</button>
         <div className="flex-row">
-          <Link to={`/obras/editar/${obra.id}`} className="btn btn-primary" style={{ backgroundColor: '#ffc107', color: '#000' }}>Editar</Link>
+          <Link to={`/obras/${obra.id}/editar`} className="btn btn-primary" style={{ backgroundColor: '#ffc107', color: '#000' }}>Editar</Link>
           <button className="btn btn-danger" onClick={handleEliminar}>Eliminar</button>
         </div>
       </div>
