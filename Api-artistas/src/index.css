@@ -1,21 +1,38 @@
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #303044;
-  background: #f6f7fb;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color-scheme: light;
 
-  --text: #55566a;
-  --text-strong: #29283f;
+  --page-bg: #f6f7fb;
+  --text-color: #303044;
+  --text-muted: #55566a;
+  --heading-color: #29283f;
   --surface: #fff;
-  --surface-muted: #f8f8fc;
   --border: #e6e7ef;
+  --control-border: #d9dce7;
   --accent: #6256d9;
   --accent-hover: #5045c2;
+  --success: #18845d;
+  --success-hover: #116d4c;
+  --danger: #c84455;
+  --danger-hover: #ad3444;
+  --nav-bg: rgba(37, 34, 63, 0.96);
+  --nav-text: #e9e7f2;
+  --nav-hover-bg: rgba(255, 255, 255, 0.14);
+  --image-surface: linear-gradient(145deg, #fff, #eeedf6);
+  --content-width: 1120px;
+  --layout-width: 1200px;
+  --card-image-height: 250px;
+  --detail-image-height: clamp(320px, 60vh, 680px);
+  --radius-card: 16px;
+  --radius-control: 9px;
+  --radius-image: 12px;
   --shadow-card: 0 8px 24px rgba(37, 39, 67, 0.07);
+  --shadow-card-hover: 0 14px 30px rgba(34, 39, 67, 0.11);
+  --shadow-detail: 0 12px 32px rgba(37, 39, 67, 0.12);
 }
 
 * {
@@ -28,8 +45,8 @@ body {
   margin: 0;
   background:
     radial-gradient(ellipse at 10% 0%, rgba(221, 216, 255, 0.42), transparent 34rem),
-    #f6f7fb;
-  color: #303044;
+    var(--page-bg);
+  color: var(--text-color);
 }
 
 button,
@@ -50,64 +67,19 @@ textarea {
 #root {
   display: flex;
   min-height: 100vh;
-  width: 100%;
-  max-width: none;
-  margin: 0;
   flex-direction: column;
-  border: 0;
-  color: #303044;
-  text-align: left;
-}
-
-#root .navbar {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.8rem clamp(1rem, 4vw, 3rem);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(37, 34, 63, 0.96);
-  box-shadow: 0 8px 24px rgba(31, 35, 57, 0.12);
-  backdrop-filter: blur(12px);
-}
-
-#root .nav-link {
-  padding: 0.65rem 0.95rem;
-  border-radius: 999px;
-  color: #e9e7f2;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color 180ms ease, background-color 180ms ease;
-}
-
-#root .nav-link:hover,
-#root .nav-link:focus-visible {
-  background: rgba(255, 255, 255, 0.14);
-  color: #fff;
-}
-
-#root .main-content {
-  width: min(100% - 2rem, 1200px);
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: clamp(1rem, 3vw, 2rem) 0 3rem;
 }
 
 .page-container {
   width: 100%;
-  max-width: 1120px;
+  max-width: var(--content-width);
   margin: 0 auto;
   padding: clamp(0.5rem, 2vw, 1.5rem) 0;
 }
 
 .page-title {
   margin: 0 0 1.5rem;
-  color: var(--text-strong);
+  color: var(--heading-color);
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 750;
   letter-spacing: -0.045em;
@@ -118,13 +90,7 @@ h1,
 h2,
 h3,
 h4 {
-  color: var(--text-strong);
-}
-
-h1 {
-  font-size: clamp(2rem, 4vw, 3rem);
-  letter-spacing: -0.04em;
-  line-height: 1.1;
+  color: var(--heading-color);
 }
 
 h2 {
@@ -154,7 +120,7 @@ p {
 .card,
 .form-box {
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   box-shadow: var(--shadow-card);
 }
@@ -170,7 +136,7 @@ p {
 .card:hover {
   transform: translateY(-3px);
   border-color: #d7d2fa;
-  box-shadow: 0 14px 30px rgba(34, 39, 67, 0.11);
+  box-shadow: var(--shadow-card-hover);
 }
 
 .card h3,
@@ -181,23 +147,33 @@ p {
 }
 
 .card p {
-  color: var(--text);
+  color: var(--text-muted);
   overflow-wrap: anywhere;
 }
 
 .card-img {
   display: block;
   width: 100%;
-  height: 190px;
-  border-radius: 11px;
-  background: #f0eff7;
-  object-fit: cover;
+  height: var(--card-image-height);
+  padding: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-image);
+  background: var(--image-surface);
+  object-fit: contain;
+  object-position: center;
+}
+
+.page-container > .artwork-detail-img {
+  height: var(--detail-image-height);
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-detail);
 }
 
 .form-box {
   display: flex;
   width: min(100%, 450px);
-  max-width: 450px;
   flex-direction: column;
   gap: 1rem;
   padding: clamp(1.1rem, 3vw, 1.6rem);
@@ -215,7 +191,7 @@ p {
 }
 
 .form-group > label {
-  color: #41475a;
+  color: var(--text-muted);
   font-size: 0.92rem;
   font-weight: 650;
 }
@@ -226,10 +202,10 @@ p {
   width: 100%;
   min-height: 44px;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #d9dce7;
-  border-radius: 9px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-control);
   background: var(--surface);
-  color: #303044;
+  color: var(--text-color);
   font-size: 0.95rem;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -251,7 +227,7 @@ p {
   display: inline-block;
   padding: 0.65rem 1rem;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   font-size: 0.92rem;
   font-weight: 650;
@@ -276,30 +252,29 @@ p {
 }
 
 .btn-success {
-  background: #18845d;
+  background: var(--success);
   color: #fff;
 }
 
 .btn-success:hover {
-  background: #116d4c;
+  background: var(--success-hover);
 }
 
 .btn-danger {
-  background: #c84455;
+  background: var(--danger);
   color: #fff;
 }
 
 .btn-danger:hover {
-  background: #ad3444;
+  background: var(--danger-hover);
 }
 
 .text-error {
-  color: #c84455;
+  color: var(--danger);
   font-size: 0.85rem;
   line-height: 1.4;
 }
 
-#root .nav-link:focus-visible,
 .btn:focus-visible,
 .input-control:focus-visible,
 .select-control:focus-visible,
@@ -309,30 +284,12 @@ p {
 }
 
 @media (max-width: 640px) {
-  #root .navbar {
-    position: static;
-    justify-content: flex-start;
-    gap: 0.25rem;
-    padding: 0.65rem 0.75rem;
-  }
-
-  #root .nav-link {
-    padding: 0.55rem 0.7rem;
-    font-size: 0.88rem;
-  }
-
-  #root .main-content {
-    width: calc(100% - 1.25rem);
-    padding-top: 1rem;
-  }
-
   .page-container {
     padding: 0.5rem 0;
   }
 
   .flex-row > .form-box {
     width: 100%;
-    max-width: none;
   }
 
   .grid-cards {
