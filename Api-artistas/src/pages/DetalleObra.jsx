@@ -50,7 +50,7 @@ export default function Detalle() {
 
       <h1 className="page-title">{obra.titulo}</h1>
       {obra.imagen && <img src={obra.imagen} alt={obra.titulo} className="card-img" style={{ height: '300px' }} />}
-      
+
       <p style={{ margin: '1rem 0' }}>{obra.descripcion || 'Sin descripcion.'}</p>
       <p><strong>Artista:</strong> {obra.artista?.nombre ?? 'Desconocido'}</p>
       <p><strong>Categoria:</strong> {obra.categoria?.nombre ?? 'Sin categoria'}</p>
@@ -72,7 +72,7 @@ export default function Detalle() {
 
       <form onSubmit={handleComentario} className="form-box">
         <h3>Dejar un comentario</h3>
-        
+
         <div className="form-group">
           <label>Nombre (Autor) *</label>
           <input name="autor" className="input-control" />
