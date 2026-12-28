@@ -92,7 +92,9 @@ export default function Artistas() {
           <div className="grid-cards">
             {obras.length === 0 ? <p>Sin obras asociadas.</p> : obras.map(o => (
               <div key={o.id} className="card">
-                {o.imagen && <img src={o.imagen} alt={o.titulo} className="card-img" />}
+                {o.imagen
+                  ? <img src={o.imagen} alt={o.titulo} className="card-img" />
+                  : <div className="artwork-placeholder">Imagen no insertada</div>}
                 <h4>{o.titulo}</h4>
               </div>
             ))}

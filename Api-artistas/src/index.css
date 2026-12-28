@@ -163,7 +163,24 @@ p {
   object-position: center;
 }
 
-.page-container > .artwork-detail-img {
+.artwork-placeholder {
+  display: flex;
+  width: 100%;
+  height: var(--card-image-height);
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-image);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.page-container > .artwork-detail-img,
+.page-container > .artwork-detail-placeholder {
   height: var(--detail-image-height);
   margin: 0 auto;
   padding: clamp(0.75rem, 2vw, 1.25rem);

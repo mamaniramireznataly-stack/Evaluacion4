@@ -49,7 +49,9 @@ export default function Detalle() {
       </div>
 
       <h1 className="page-title">{obra.titulo}</h1>
-      {obra.imagen && <img src={obra.imagen} alt={obra.titulo} className="card-img artwork-detail-img" />}
+      {obra.imagen
+        ? <img src={obra.imagen} alt={obra.titulo} className="card-img artwork-detail-img" />
+        : <div className="artwork-placeholder artwork-detail-placeholder">Imagen no insertada</div>}
 
       <p style={{ margin: '1rem 0' }}>{obra.descripcion || 'Sin descripcion.'}</p>
       <p><strong>Artista:</strong> {obra.artista?.nombre ?? 'Desconocido'}</p>

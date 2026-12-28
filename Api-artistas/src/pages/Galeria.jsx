@@ -39,7 +39,9 @@ export default function GaleriaObras() {
       <div className="grid-cards">
         {obras.map(obra => (
           <div key={obra.id} className="card">
-            {obra.imagen && <img src={obra.imagen} alt={obra.titulo} className="card-img" />}
+            {obra.imagen
+              ? <img src={obra.imagen} alt={obra.titulo} className="card-img" />
+              : <div className="artwork-placeholder">Imagen no insertada</div>}
             <h3>{obra.titulo}</h3>
             <p><strong>Artista:</strong> {obra.artista?.nombre ?? 'Desconocido'}</p>
             <p><strong>Categoría:</strong> {obra.categoria?.nombre ?? 'Sin categoría'}</p>
