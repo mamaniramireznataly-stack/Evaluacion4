@@ -1,9 +1,10 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import GaleriaObras from './pages/Galeria';
-import DetalleObra from './pages/Detalle';
 import CrearObra from './pages/CrearObra';
 import Artistas from './pages/Artistas';
 import Exposiciones from './pages/Exposiciones';
+import Editar from './pages/EditarObra';
+import Detalle from './pages/DetalleObra';
 import './App.css';
 
 function App() {
@@ -20,9 +21,10 @@ function App() {
         <Routes>
           <Route path="/" element={<GaleriaObras />} />
           <Route path="/obras/nueva" element={<CrearObra />} />
-          <Route path="/obras/:id" element={<DetalleObra />} />
+          <Route path="/obras/:id" element={<Detalle />} />
           <Route path="/artistas" element={<Artistas />} />
           <Route path="/exposiciones" element={<Exposiciones />} />
+          <Route path="/obras/:id/editar" element={<Editar />} />
         </Routes>
       </main>
     </BrowserRouter>
